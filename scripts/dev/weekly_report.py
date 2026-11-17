@@ -4,7 +4,7 @@
 优先读取 sessions.json（最小会话摘要），生成：
 - Markdown 周报
 - JSON 结构化摘要
-- 给 AI 审核的 prompt
+- 供 AI 复核的 prompt
 
 默认兼容：
 - ~/.openclaw/data/priority-coach/sessions.json

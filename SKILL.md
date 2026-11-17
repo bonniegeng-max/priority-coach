@@ -1,7 +1,7 @@
 ---
 name: priority-coach
-description: A gentle, non-pressuring personal coach that helps you find the 1–3 things that matter right now and turn them into a smallest action you can start today. 优先级教练——温和、克制、不压迫，帮你从混乱里收拢重点，找出此刻最该优先的 1–3 件事，并落到今天就能开始的最小动作。Not for 团队项目管理、待办工具双向同步、或替你做人生决策。适用于“忙但空”“找不到重点”“想安排今天”“想开始第一步”“想收尾今天”“想稳定一个习惯”“现在太乱了想先减负”“停了一阵想接着上次”“想回顾主线/这周”等场景。
-version: 0.4.0
+description: 忙但空、找不到重点的时候，打开它——帮你从一堆事里收拢出此刻最该做的 1–3 件，再压到今天就能动手的最小一步。优先级教练是温和克制的成年人时间教练：不打卡、不催、不评判，断档了接着上次继续。八种用法：忙但空、找不到重点、想安排今天、想开始第一步、想收尾今天、想稳定一个习惯、太乱了想先减负、停了一阵想接着上次、想回顾这周主线。**不给任务清单也不做工时统计**，只回答一个问题：现在最该做哪件。 A gentle, non-pressuring personal coach that helps you find the 1–3 things that matter right now and turn them into a smallest action you can start today. Not for 团队项目管理、待办工具双向同步、或替你做人生决策。
+version: 0.5.1
 allowed-tools: Read, Write, Bash
 homepage: https://clawhub.ai/bonniegeng-max/skills/priority-coach
 license: MIT
@@ -276,6 +276,7 @@ python3 scripts/record.py session-add --data '{"sessionId":"sess_20260827_001","
 - `python3 scripts/record.py session-delete --index 1`
 - `python3 scripts/record.py session-export`
 - `python3 scripts/record.py session-weekly-summary`
+- `python3 scripts/record.py session-search <关键词>`（按进入/结束状态、结果类型、下一步检索）
 
 写入位置：
 - `~/.openclaw/data/priority-coach/sessions.json`
@@ -295,6 +296,7 @@ python3 scripts/record.py add --data '{"date":"2026-08-26","state":"很多事缠
 - `python3 scripts/record.py delete --index 1`
 - `python3 scripts/record.py export`
 - `python3 scripts/record.py weekly-summary`
+- `python3 scripts/record.py search <关键词>`（按优先事项、最小行动、先不碰等字段检索）
 
 写入位置：
 - `~/.openclaw/data/priority-coach/records.json`
@@ -362,14 +364,15 @@ python3 scripts/record.py add --data '{"date":"2026-08-26","state":"很多事缠
 - `memory-schema.md` · 最小记忆字段、保存规则与隐私边界
 - `copy-tone.md` · 温柔口吻微文案与表达禁忌
 - `thinking-habits.md` · 6 个思维习惯（反模式识别 + 最小动作 + 温和话术）
+- `mainline-aliases.md` · 主线归一化别名表（健康/工作/内容/学习/家庭），供 `search` 与主线稳定性统计使用
 
 ### scripts/
 - `record.py` · 本地记录读写（OpenClaw 路径优先，兼容 WorkBuddy 旧路径）
 - `scripts/dev/` ·（仅存在于 GitHub 开发仓库，不随 ClawHub 发布包分发）维护者工具：`release_monitor.py`（发布/下载量监控）与 `weekly_report.py`（周报生成），日常对话不触发。
 
-## 案例示意（示例，可替换为 Bonnie 的真实记录）
+## 案例示意（示例，可替换为你自己的真实记录）
 
-> 说明：以下为**抽象化的真实感使用示例**，用于演示一次完整的主流程（冷启动 → 选优先 → 落最小动作）。场景基于"多重身份 + 忙但空 + 怕错过 AI 相关机会窗口"这类常见特征做了抽象，**不是** Bonnie 的原话，也未虚构任何她没说过的话。实际使用时可直接替换为她的真实记录。
+> 说明：以下为**抽象化的真实感使用示例**，用于演示一次完整的主流程（冷启动 → 选优先 → 落最小动作）。场景基于"多重身份 + 忙但空 + 怕错过 AI 相关机会窗口"这类常见特征做了抽象，**不是**任何真实用户的原话，也未虚构任何没说过的话。实际使用时可直接替换为你自己的真实记录。
 
 **开场**（深夜，孩子睡后，终于有自己的时间）：
 

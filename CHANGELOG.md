@@ -1,10 +1,17 @@
 # Changelog
+## 0.5.1 — 2026-11-17
+
+发布面修正，无功能变更。
+
+- **首屏重写**：🔴 修裸 slug 显示名 + 首屏中文化 + 4 个 tag 从 0.1.1 刷新
+- **显示名**：发布时必须带 `--name "优先级教练 · Priority Coach"`（此前未能稳定带中文名）
+- **检索面**：tags 刷新到 0.5.1 并补齐语义 tag（`coaching,productivity,time-management,personal-growth`）；topics 同步为 `时间管理,优先级,专注,个人成长,主线`
 
 优先级教练 Priority Coach（`priority-coach`）的版本变更记录。
 
-- 最新版本：**0.3.3**
+- 最新版本：**0.5.0**
 - 发布渠道：[ClawHub](https://clawhub.ai/bonniegeng-max/skills/priority-coach)
-- 版本数：11（含初始版本）
+- 版本数：13（含初始版本）
 
 > 本文件由 ClawHub registry 的逐版本发布记录回溯整理生成（2026-09-29）。此后每次发版请在此追加一条。
 
@@ -12,7 +19,25 @@
 
 ## [Unreleased]
 
-- 新增本 CHANGELOG.md，回溯整理 0.1.0 → 0.3.3 的历史版本记录（内容取自 ClawHub 逐版本发布记录，未改动代码）
+- 无（0.5.0 已就绪，待发布）
+
+## [0.5.0] - 2026-11-10
+
+新增本地检索与主线稳定性能力（纯标准库、不联网、只读，不触碰「先同意再落盘」的隐私铁律）：
+
+- **内容检索**：`record.py` 新增 `search <关键词>` 与 `session-search <关键词>`，对 topPriorities / smallestActionToday / notNow / state / weeklyFocus 做子串匹配，返回日期+摘要，不再靠 `list` 全量翻
+- **主线稳定性统计**：`weekly-summary` 新增「主线稳定性」段，用 `references/mainline-aliases.md` 归一化 topPriorities（健康/工作/内容/学习/家庭），统计跨记录出现次数，支撑 `mainline_review` 的「稳/漂/下车」判断程序化
+- **记录上限与归档**：活跃库超过 200 条自动把最老条目挪入 `archive/`，`list`/`search`/`weekly-summary` 默认只扫活跃库，加 `--include-archive` 才扫归档
+- **新增 references/mainline-aliases.md**：主线归一化别名表（草版，可独立维护，不改脚本）
+
+## [0.4.0] - 2026-11-01
+
+架构升级：新增 4 份 references 文档，补齐状态路由、思维习惯与记忆 schema 的落地细节（此前 CHANGELOG 未同步，本次补记）：
+
+- 新增 `references/states.md`：各状态完整对话脚本样例
+- 新增 `references/router.md`：状态路由规则、优先级、异常与降级策略
+- 新增 `references/thinking-habits.md`：6 个思维习惯（他人是变量 / 自搭结构 / 行不通=校准 / 补齐真实条件 / 抢真实反馈 / 拍板慢下来），映射自《下一代学校》
+- 新增 `references/memory-schema.md`：最小记忆字段、保存规则与隐私边界
 
 ## [0.3.3] - 2026-09-19
 
